@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Generator PRO - Version Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js">
+    </script>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --gold: #f59e0b;
+            --gold-light: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 50%, #f5f0ff 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .header-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        
+        .creator-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .logo-icon { font-size: 3rem; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px; }
+        .header .subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 20px; }
+        
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 0 30px rgba(245,158,11,0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(245,158,11,0.4); }
+            50% { box-shadow: 0 0 50px rgba(245,158,11,0.7); }
+        }
+        
+        .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+        
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: -30px auto 30px;
+            padding: 15px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        
+        .tab-btn:hover { border-color: #93c5fd; transform: translateY(-2px); }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow);
+        }
+        
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+        
+        @media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr; } }
+        
+        .form-panel {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 30px;
+            display: none;
+        }
+        
+        .form-panel.active { display: block; animation: slideIn 0.4s ease; }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group { margin-bottom: 18px; }
+        
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #334155; font-size: 0.9rem; }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: #f8fafc;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #f59e0b;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(245,158,11,0.1);
+        }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        
+        textarea { min-height: 100px; resize: vertical; }
+        
+        .photo-upload-zone {
+            border: 3px dashed #cbd5e1;
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #f8fafc;
+        }
+        
+        .photo-upload-zone:hover { border-color: #f59e0b; background: #fffbeb; }
+        
+        .photo-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid #f59e0b;
+        }
+        
+        .photo-circle img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .photo-circle .placeholder-icon { font-size: 4rem; color: #94a3b8; }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        
+        .btn-primary { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(15,52,96,0.3); }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            font-size: 1.1rem;
+            padding: 16px 32px;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 5px 25px rgba(245,158,11,0.4); }
+        
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(16,185,129,0.3); }
+        
+        .btn-outline { background: white; border: 2px solid #e2e8f0; color: #334155; }
+        .btn-outline:hover { border-color: #f59e0b; }
+        
+        .btn-danger { background: #ef4444; color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+        
+        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        
+        .payment-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid #f59e0b;
+            border-radius: var(--radius);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .payment-card .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .price-display { font-size: 3rem; font-weight: 800; color: #1a1a2e; margin: 15px 0; }
+        .price-display span { font-size: 1.2rem; color: #64748b; font-weight: 500; }
+        
+        .divider-text { display: flex; align-items: center; gap: 15px; margin: 20px 0; color: #94a3b8; }
+        .divider-text::before, .divider-text::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+        
+        .code-input-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        
+        .code-input-group input {
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 4px;
+            font-weight: 700;
+            width: 200px;
+            transition: var(--transition);
+        }
+        
+        .code-input-group input:focus { border-color: #f59e0b; outline: none; box-shadow: 0 0 0 4px rgba(245,158,11,0.1); }
+        
+        .alert { padding: 12px 20px; border-radius: var(--radius-sm); margin: 15px 0; font-weight: 500; }
+        .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-info { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+        .alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        
+        .steps-list { text-align: left; list-style: none; padding: 0; }
+        .steps-list li { padding: 8px 0; padding-left: 30px; position: relative; }
+        .steps-list li::before { content: '✓'; position: absolute; left: 0; color: #f59e0b; font-weight: bold; }
+        
+        .preview-sticky { position: sticky; top: 20px; }
+        
+        .cv-preview-wrapper {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            min-height: 1000px;
+        }
+        
+        .cv-content {
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1fr 2px 1fr;
+            gap: 30px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .cv-header-row {
+            grid-column: 1 / 4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #000;
+        }
+        
+        .cv-name-block h2 { font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .cv-name-block .cv-title { font-size: 18px; font-weight: 700; margin: 5px 0; }
+        
+        .cv-photo-box {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #000;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .cv-photo-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+        .cv-photo-box .ph-icon { font-size: 3.5rem; color: #cbd5e1; }
+        
+        .cv-divider-line { background: #000; width: 2px; }
+        
+        .cv-section { margin-bottom: 20px; }
+        
+        .cv-section h3 {
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #000;
+            letter-spacing: 0.5px;
+        }
+        
+        .cv-section ul { list-style: disc; padding-left: 18px; }
+        .cv-section ul li { margin-bottom: 5px; }
+        
+        .exp-item { margin-bottom: 18px; }
+        .exp-item .period { font-weight: 700; }
+        .exp-item .position { font-weight: 700; text-transform: uppercase; }
+        .exp-item .company { font-style: italic; color: #475569; margin-bottom: 5px; }
+        
+        .contact-line { display: flex; gap: 8px; margin-bottom: 6px; font-size: 11px; }
+        .contact-line .label { font-weight: 700; min-width: 75px; }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.show { display: flex; }
+        
+        .modal-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .modal-box .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #f59e0b;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .footer .credit {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 900px) {
+            .cv-content { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+            .cv-header-row { grid-column: 1; flex-direction: column; text-align: center; gap: 15px; }
+            .cv-divider-line { display: none; }
+            .tabs-nav { gap: 6px; }
+            .tab-btn { padding: 10px 14px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="creator-tag"><i class="fas fa-code"></i> Créé par Honoré KAKPO</div>
+            <div class="logo-icon">📄</div>
+            <h1>CV Generator PRO</h1>
+            <p class="subtitle">Créez votre CV professionnel avec séparation verticale et photo intégrée</p>
+            <div class="premium-badge"><i class="fas fa-crown"></i> VERSION PREMIUM</div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="personal-info"><i class="fas fa-user"></i> Infos</button>
+            <button class="tab-btn" data-tab="photo"><i class="fas fa-camera"></i> Photo</button>
+            <button class="tab-btn" data-tab="experience"><i class="fas fa-briefcase"></i> Expériences</button>
+            <button class="tab-btn" data-tab="education"><i class="fas fa-graduation-cap"></i> Formations</button>
+            <button class="tab-btn" data-tab="skills"><i class="fas fa-star"></i> Compétences</button>
+            <button class="tab-btn" data-tab="appearance"><i class="fas fa-palette"></i> Style</button>
+            <button class="tab-btn" data-tab="payment"><i class="fas fa-lock"></i> Paiement</button>
+            <button class="tab-btn" data-tab="preview"><i class="fas fa-download"></i> Télécharger</button>
+        </nav>
+
+        <div class="main-grid">
+            <div class="forms-column">
+
+                <!-- PERSONAL INFO -->
+                <div class="form-panel active" id="personal-info">
+                    <h2 class="section-title"><i class="fas fa-user-circle"></i> Informations Personnelles</h2>
+                    <div class="form-row">
+                        <div class="form-group"><label>Prénom *</label><input type="text" id="firstName" placeholder="Ex: Jean" required></div>
+                        <div class="form-group"><label>Nom *</label><input type="text" id="lastName" placeholder="Ex: DUPONT" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Poste recherché *</label><input type="text" id="jobTitle" placeholder="Ex: COMPTABLE" required></div>
+                        <div class="form-group"><label>Années d'expérience *</label><input type="text" id="yearsExperience" placeholder="Ex: 05 ans d'expérience" required></div>
+                    </div>
+                    <div class="form-group"><label>Présentation / Profil *</label><textarea id="profile" placeholder="Décrivez votre profil..." required></textarea></div>
+                    <div class="btn-group"><button class="btn btn-primary next-tab" data-next="photo">Suivant <i class="fas fa-arrow-right"></i></button></div>
+                </div>
+
+                <!-- PHOTO -->
+                <div class="form-panel" id="photo">
+                    <h2 class="section-title"><i class="fas fa-camera"></i> Photo de Profil</h2>
+                    <div class="photo-upload-zone" id="photo-upload-zone">
+                        <div class="photo-circle">
+                            <span class="placeholder-icon"><i class="fas fa-user-circle"></i></span>
+                            <img id="photo-preview" src="" alt="Photo">
+                        </div>
+                        <p><strong>Cliquez pour ajouter votre photo</strong></p>
+                        <p style="color:#64748b;">Format JPG ou PNG recommandé</p>
+                    </div>
+                    <input type="file" id="photo-input" accept="image/*" style="display:none;">
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="personal-info"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <button class="btn btn-primary next-tab" data-next="experience">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- EXPERIENCE -->
+                <div class="form-panel" id="experience">
+                    <h2 class="section-title"><i class="fas fa-briefcase"></i> Expériences Professionnelles</h2>
+                    <div id="experiences-container">
+                        <div class="exp-form-item" style="background:#f8fafc;padding:20px;border-radius:10px;margin-bottom:15px;">
+                            <div class="form-group"><label>Période *</label><input type="text" class="exp-period" placeholder="Mai 2021 à ce jour" required></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Titre *</label><input type="text" class="exp-title" placeholder="COMPTABLE" required></div>
+                                <div class="form-group"><label>Entreprise *</label><input type="text" class="exp-company" placeholder="Nom entreprise" required></div>
+                            </div>
+                            <div class="form-group"><label>Tâches (une par ligne avec tiret) *</label><textarea class="exp-tasks" placeholder="- Tâche 1&#10;- Tâche 2&#10;- Tâche 3" required></textarea></div>
+                            <button type="button" class="btn btn-danger btn-sm remove-experience" style="padding:8px 16px;font-size:0.85rem;"><i class="fas fa-trash"></i> Supprimer</button>
+                        </div>
+                    </div>
+                    <button id="add-experience" class="btn btn-outline" style="margin-top:10px;"><i class="fas fa-plus"></i> Ajouter une expérience</button>
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="photo"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <button class="btn btn-primary next-tab" data-next="education">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- EDUCATION -->
+                <div class="form-panel" id="education">
+                    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Formations & Diplômes</h2>
+                    <div id="educations-container">
+                        <div class="edu-form-item" style="background:#f8fafc;padding:20px;border-radius:10px;margin-bottom:15px;">
+                            <div class="form-row">
+                                <div class="form-group"><label>Période *</label><input type="text" class="edu-period" placeholder="2020-2021" required></div>
+                                <div class="form-group"><label>Diplôme *</label><input type="text" class="edu-diploma" placeholder="LICENCE" required></div>
+                            </div>
+                            <div class="form-group"><label>Établissement *</label><input type="text" class="edu-institution" placeholder="Nom établissement" required></div>
+                            <button type="button" class="btn btn-danger btn-sm remove-education" style="padding:8px 16px;font-size:0.85rem;"><i class="fas fa-trash"></i> Supprimer</button>
+                        </div>
+                    </div>
+                    <button id="add-education" class="btn btn-outline" style="margin-top:10px;"><i class="fas fa-plus"></i> Ajouter une formation</button>
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="experience"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <button class="btn btn-primary next-tab" data-next="skills">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- SKILLS -->
+                <div class="form-panel" id="skills">
+                    <h2 class="section-title"><i class="fas fa-star"></i> Compétences & Infos</h2>
+                    <div class="form-row">
+                        <div class="form-group"><label>Compétences techniques (une par ligne)</label><textarea id="skillsList" placeholder="Gestion comptable&#10;Analyse financière"></textarea></div>
+                        <div class="form-group"><label>Aptitudes personnelles (une par ligne)</label><textarea id="aptitudesList" placeholder="Rigoureux&#10;Organisé"></textarea></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Logiciels (une par ligne)</label><textarea id="softwareList" placeholder="WORD&#10;EXCEL&#10;POWERPOINT"></textarea></div>
+                        <div class="form-group"><label>Langues (séparées par des virgules)</label><input type="text" id="languages" placeholder="Français, Anglais"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Hobbies</label><input type="text" id="hobbies" placeholder="Musique, Voyage, Lecture"></div>
+                        <div class="form-group"><label>Adresse</label><input type="text" id="address" placeholder="Ville, Pays"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Email *</label><input type="email" id="email" required></div>
+                        <div class="form-group"><label>Téléphone *</label><input type="tel" id="phone" required></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="education"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <button class="btn btn-primary next-tab" data-next="appearance">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- APPEARANCE -->
+                <div class="form-panel" id="appearance">
+                    <h2 class="section-title"><i class="fas fa-palette"></i> Apparence</h2>
+                    <p style="margin-bottom:15px;color:#64748b;">Couleur des lignes :</p>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;" id="color-picker">
+                        <div class="color-opt selected" data-color="#000000" style="background:#000;height:50px;border-radius:10px;cursor:pointer;border:3px solid #f59e0b;"></div>
+                        <div class="color-opt" data-color="#1e3a5f" style="background:#1e3a5f;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                        <div class="color-opt" data-color="#2563eb" style="background:#2563eb;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                        <div class="color-opt" data-color="#059669" style="background:#059669;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                        <div class="color-opt" data-color="#7c3aed" style="background:#7c3aed;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                        <div class="color-opt" data-color="#dc2626" style="background:#dc2626;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                        <div class="color-opt" data-color="#d97706" style="background:#d97706;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                        <div class="color-opt" data-color="#475569" style="background:#475569;height:50px;border-radius:10px;cursor:pointer;border:3px solid transparent;"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="skills"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <button class="btn btn-primary next-tab" data-next="payment">Suivant <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- ==================== PAYMENT (CORRIGÉ) ==================== -->
+                <div class="form-panel" id="payment">
+                    <h2 class="section-title"><i class="fas fa-lock"></i> Paiement Premium</h2>
+                    <div class="payment-card">
+                        <div class="icon-circle">💳</div>
+                        <h3 style="font-size:1.3rem;margin-bottom:5px;">Débloquez votre CV</h3>
+                        <p style="color:#64748b;">Paiement unique de :</p>
+                        <div class="price-display">500 <span>FCFA</span></div>
+                        <div class="divider-text">via MTN Mobile Money</div>
+
+                        <!-- BOUTON PAIEMENT -->
+                        <button class="btn btn-gold" id="momo-pay-btn" style="width:100%;justify-content:center;">
+                            <i class="fas fa-mobile-alt"></i> Payer 500 FCFA avec MTN MOMO
+                        </button>
+
+                        <!-- MESSAGE ATTENTE RETOUR -->
+                        <div id="waiting-msg" style="display:none;margin-top:15px;">
+                            <div class="alert alert-warning">
+                                <i class="fas fa-clock"></i> <strong>En attente du paiement...</strong><br>
+                                Revenez sur cette page après avoir validé le paiement dans l'application MTN MOMO.
+                            </div>
+                            <button class="btn btn-primary" id="confirm-payment-btn" style="margin-top:10px;">
+                                <i class="fas fa-check"></i> J'ai payé, vérifier
+                            </button>
+                        </div>
+
+                        <!-- ZONE CODE -->
+                        <div id="code-area" style="display:none;margin-top:20px;">
+                            <div class="divider-text">Code de vérification</div>
+                            <p style="margin-bottom:10px;">📩 Entrez le code reçu par SMS :</p>
+                            <div class="code-input-group">
+                                <input type="text" id="verif-code" placeholder="000000" maxlength="6">
+                                <button class="btn btn-success" id="verify-btn">Vérifier</button>
+                            </div>
+                            <p style="color:#ef4444;margin-top:8px;display:none;" id="code-error">Code incorrect</p>
+                        </div>
+
+                        <!-- SUCCÈS -->
+                        <div id="payment-ok" style="display:none;margin-top:20px;">
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i> <strong>Paiement vérifié avec succès !</strong><br>
+                                Votre CV est débloqué.
+                            </div>
+                            <button class="btn btn-success" id="go-download" style="margin-top:10px;">
+                                <i class="fas fa-download"></i> Télécharger mon CV
+                            </button>
+                        </div>
+
+                        <!-- INSTRUCTIONS -->
+                        <div class="alert alert-info" style="margin-top:20px;text-align:left;">
+                            <strong>📋 Comment ça marche :</strong>
+                            <ol style="margin:10px 0 0 20px;">
+                                <li>Cliquez sur <strong>"Payer 500 FCFA"</strong></li>
+                                <li>Validez le paiement dans l'application <strong>MTN MOMO</strong></li>
+                                <li><strong>Revenez sur cette page</strong> et cliquez sur <strong>"J'ai payé"</strong></li>
+                                <li>Entrez le code reçu par <strong>SMS</strong></li>
+                                <li>Téléchargez votre CV</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="appearance"><i class="fas fa-arrow-left"></i> Précédent</button>
+                        <button class="btn btn-primary" id="skip-payment">Voir l'aperçu</button>
+                    </div>
+                </div>
+
+                <!-- PREVIEW & DOWNLOAD -->
+                <div class="form-panel" id="preview">
+                    <h2 class="section-title"><i class="fas fa-download"></i> Téléchargement</h2>
+                    <div style="text-align:center;padding:20px;">
+                        <div id="download-locked" style="background:#fee2e2;padding:20px;border-radius:10px;margin-bottom:20px;">
+                            <i class="fas fa-lock" style="font-size:3rem;color:#ef4444;"></i>
+                            <h3 style="color:#991b1b;margin:10px 0;">Accès Verrouillé</h3>
+                            <p>Effectuez le paiement de 500 FCFA pour débloquer.</p>
+                            <button class="btn btn-gold" id="go-pay-from-dl" style="margin-top:10px;"><i class="fas fa-lock"></i> Payer 500 FCFA</button>
+                        </div>
+                        <div id="download-unlocked" style="display:none;background:#d1fae5;padding:20px;border-radius:10px;margin-bottom:20px;">
+                            <i class="fas fa-check-circle" style="font-size:3rem;color:#10b981;"></i>
+                            <h3 style="color:#065f46;margin:10px 0;">CV Débloqué !</h3>
+                            <button class="btn btn-success" id="download-cv-btn" style="margin-top:10px;font-size:1.1rem;padding:16px 32px;">
+                                <i class="fas fa-file-download"></i> TÉLÉCHARGER MON CV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline prev-tab" data-prev="payment"><i class="fas fa-edit"></i> Modifier</button>
+                        <button class="btn btn-outline" id="reset-cv"><i class="fas fa-redo"></i> Nouveau CV</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CV PREVIEW -->
+            <div class="preview-column">
+                <div class="preview-sticky">
+                    <h2 class="section-title" style="margin-bottom:15px;"><i class="fas fa-eye"></i> Aperçu</h2>
+                    <div class="cv-preview-wrapper" id="cv-preview">
+                        <div class="cv-content">
+                            <div class="cv-header-row">
+                                <div class="cv-name-block">
+                                    <h2 id="prev-name">NOM PRÉNOM</h2>
+                                    <div class="cv-title" id="prev-title">POSTE RECHERCHÉ</div>
+                                    <div style="color:#64748b;" id="prev-exp-years">XX ans d'expérience</div>
+                                </div>
+                                <div class="cv-photo-box">
+                                    <span class="ph-icon"><i class="fas fa-user-circle"></i></span>
+                                    <img id="cv-photo-img" src="" alt="Photo">
+                                </div>
+                            </div>
+                            <div class="cv-left-col">
+                                <div class="cv-section"><h3>PRÉSENTATION</h3><div id="prev-profile"></div></div>
+                                <div class="cv-section"><h3>EXPÉRIENCES</h3><div id="prev-experiences"></div></div>
+                                <div class="cv-section"><h3>FORMATIONS</h3><div id="prev-educations"></div></div>
+                            </div>
+                            <div class="cv-divider-line"></div>
+                            <div class="cv-right-col">
+                                <div class="cv-section"><h3>COMPÉTENCES</h3><ul id="prev-skills"></ul></div>
+                                <div class="cv-section"><h3>APTITUDES</h3><ul id="prev-aptitudes"></ul></div>
+                                <div class="cv-section"><h3>INFORMATIQUE</h3><ul id="prev-software"></ul></div>
+                                <div class="cv-section"><h3>LANGUES</h3><div id="prev-languages"></div></div>
+                                <div class="cv-section"><h3>HOBBIES</h3><div id="prev-hobbies"></div></div>
+                                <div class="cv-section"><h3>COORDONNÉES</h3>
+                                    <div class="contact-line"><span class="label">Email:</span><span id="prev-email"></span></div>
+                                    <div class="contact-line"><span class="label">Tél:</span><span id="prev-phone"></span></div>
+                                    <div class="contact-line"><span class="label">Adresse:</span><span id="prev-address"></span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="generating-modal"><div class="modal-box"><div class="spinner"></div><h3>Génération...</h3></div></div>
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="document.getElementById('success-modal').classList.remove('show')">&times;</button>
+            <i class="fas fa-check-circle" style="font-size:4rem;color:#10b981;"></i>
+            <h3 style="margin:15px 0;">Téléchargement réussi !</h3>
+            <p>Votre CV a été enregistré.</p>
+            <div style="background:#1a1a2e;color:white;padding:10px 20px;border-radius:50px;display:inline-block;margin-top:15px;">
+                <i class="fas fa-code"></i> Honoré KAKPO
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="credit"><i class="fas fa-crown"></i> CV Generator PRO - Par Honoré KAKPO</div>
+        <p style="color:#64748b;margin-top:10px;">Paiement 500 FCFA • Service Premium</p>
+    </footer>
+
+    <script>
+        (function() {
+            let photoData = '', dividerColor = '#000000', isPaid = false, tempSmsCode = '';
+
+            // TABS
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+                    document.getElementById(btn.dataset.tab).classList.add('active');
+                    if (btn.dataset.tab === 'preview') { updatePreview(); updateDownloadUI(); }
+                    if (btn.dataset.tab === 'payment') { checkPendingPayment(); }
+                });
+            });
+
+            document.querySelectorAll('.next-tab').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab-btn[data-tab="${b.dataset.next}"]`).click()));
+            document.querySelectorAll('.prev-tab').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab-btn[data-tab="${b.dataset.prev}"]`).click()));
+
+            // PHOTO
+            document.getElementById('photo-upload-zone').addEventListener('click', () => document.getElementById('photo-input').click());
+            document.getElementById('photo-input').addEventListener('change', function(e) {
+                const f = e.target.files[0];
+                if (f) {
+                    const r = new FileReader();
+                    r.onload = ev => {
+                        photoData = ev.target.result;
+                        document.getElementById('photo-preview').src = photoData;
+                        document.getElementById('photo-preview').style.display = 'block';
+                        document.querySelector('#photo-upload-zone .placeholder-icon').style.display = 'none';
+                        document.getElementById('cv-photo-img').src = photoData;
+                        document.getElementById('cv-photo-img').style.display = 'block';
+                        document.querySelector('#cv-preview .ph-icon').style.display = 'none';
+                    };
+                    r.readAsDataURL(f);
+                }
+            });
+
+            // COLOR
+            document.querySelectorAll('.color-opt').forEach(o => {
+                o.addEventListener('click', function() {
+                    document.querySelectorAll('.color-opt').forEach(x => { x.classList.remove('selected'); x.style.borderColor = 'transparent'; });
+                    this.classList.add('selected'); this.style.borderColor = '#f59e0b';
+                    dividerColor = this.dataset.color; applyColor();
+                });
+            });
+
+            function applyColor() {
+                const d = document.querySelector('.cv-divider-line');
+                const h = document.querySelector('.cv-header-row');
+                const t = document.querySelectorAll('#cv-preview .cv-section h3');
+                const p = document.querySelector('.cv-photo-box');
+                if (d) d.style.backgroundColor = dividerColor;
+                if (h) h.style.borderBottomColor = dividerColor;
+                t.forEach(x => x.style.borderBottomColor = dividerColor);
+                if (p) p.style.borderColor = dividerColor;
+            }
+
+            // EXPERIENCES
+            document.getElementById('add-experience').addEventListener('click', () => {
+                const c = document.getElementById('experiences-container');
+                const div = document.createElement('div');
+                div.className = 'exp-form-item';
+                div.style.cssText = 'background:#f8fafc;padding:20px;border-radius:10px;margin-bottom:15px;';
+                div.innerHTML = `<div class="form-group"><label>Période *</label><input type="text" class="exp-period" required></div>
+                    <div class="form-row"><div class="form-group"><label>Titre *</label><input type="text" class="exp-title" required></div>
+                    <div class="form-group"><label>Entreprise *</label><input type="text" class="exp-company" required></div></div>
+                    <div class="form-group"><label>Tâches *</label><textarea class="exp-tasks" required></textarea></div>
+                    <button type="button" class="btn btn-danger btn-sm remove-experience" style="padding:8px 16px;"><i class="fas fa-trash"></i> Supprimer</button>`;
+                c.appendChild(div);
+            });
+            document.getElementById('experiences-container').addEventListener('click', e => {
+                if (e.target.closest('.remove-experience') && document.querySelectorAll('.exp-form-item').length > 1) e.target.closest('.exp-form-item').remove();
+            });
+
+            // EDUCATION
+            document.getElementById('add-education').addEventListener('click', () => {
+                const c = document.getElementById('educations-container');
+                const div = document.createElement('div');
+                div.className = 'edu-form-item';
+                div.style.cssText = 'background:#f8fafc;padding:20px;border-radius:10px;margin-bottom:15px;';
+                div.innerHTML = `<div class="form-row"><div class="form-group"><label>Période *</label><input type="text" class="edu-period" required></div>
+                    <div class="form-group"><label>Diplôme *</label><input type="text" class="edu-diploma" required></div></div>
+                    <div class="form-group"><label>Établissement *</label><input type="text" class="edu-institution" required></div>
+                    <button type="button" class="btn btn-danger btn-sm remove-education" style="padding:8px 16px;"><i class="fas fa-trash"></i> Supprimer</button>`;
+                c.appendChild(div);
+            });
+            document.getElementById('educations-container').addEventListener('click', e => {
+                if (e.target.closest('.remove-education') && document.querySelectorAll('.edu-form-item').length > 1) e.target.closest('.edu-form-item').remove();
+            });
+
+            // UPDATE PREVIEW
+            function updatePreview() {
+                document.getElementById('prev-name').textContent = `${(document.getElementById('firstName').value||'Prénom').toUpperCase()} ${(document.getElementById('lastName').value||'NOM').toUpperCase()}`;
+                document.getElementById('prev-title').textContent = (document.getElementById('jobTitle').value||'Poste').toUpperCase();
+                document.getElementById('prev-exp-years').textContent = document.getElementById('yearsExperience').value||'XX ans';
+                document.getElementById('prev-profile').innerHTML = (document.getElementById('profile').value||'').replace(/\n/g,'<br>');
+                document.getElementById('prev-email').textContent = document.getElementById('email').value||'';
+                document.getElementById('prev-phone').textContent = document.getElementById('phone').value||'';
+                document.getElementById('prev-address').textContent = document.getElementById('address').value||'';
+                document.getElementById('prev-languages').innerHTML = (document.getElementById('languages').value||'Français').split(',').map(l=>`<div>${l.trim()}</div>`).join('');
+                document.getElementById('prev-hobbies').innerHTML = (document.getElementById('hobbies').value||'Musique').split(',').map(h=>`<div>${h.trim()}</div>`).join('');
+                
+                let exp=''; document.querySelectorAll('.exp-form-item').forEach(i => {
+                    exp += `<div class="exp-item"><div class="period">${i.querySelector('.exp-period')?.value||''}</div>
+                        <div class="position">${(i.querySelector('.exp-title')?.value||'').toUpperCase()}</div>
+                        <div class="company">${i.querySelector('.exp-company')?.value||''}</div>
+                        <ul>${(i.querySelector('.exp-tasks')?.value||'').split('\n').filter(t=>t.trim()).map(t=>`<li>${t.replace(/^-/,'').trim()}</li>`).join('')}</ul></div>`;
+                });
+                document.getElementById('prev-experiences').innerHTML = exp;
+
+                let edu=''; document.querySelectorAll('.edu-form-item').forEach(i => {
+                    edu += `<div class="exp-item"><div class="period">${i.querySelector('.edu-period')?.value||''}</div>
+                        <div class="position">${(i.querySelector('.edu-diploma')?.value||'').toUpperCase()}</div>
+                        <div class="company">${i.querySelector('.edu-institution')?.value||''}</div></div>`;
+                });
+                document.getElementById('prev-educations').innerHTML = edu;
+                document.getElementById('prev-skills').innerHTML = (document.getElementById('skillsList').value||'Compétences').split('\n').filter(s=>s.trim()).map(s=>`<li>${s.trim()}</li>`).join('');
+                document.getElementById('prev-aptitudes').innerHTML = (document.getElementById('aptitudesList').value||'Aptitudes').split('\n').filter(a=>a.trim()).map(a=>`<li>${a.trim()}</li>`).join('');
+                document.getElementById('prev-software').innerHTML = (document.getElementById('softwareList').value||'WORD').split('\n').filter(s=>s.trim()).map(s=>`<li>${s.trim().toUpperCase()}</li>`).join('');
+                applyColor();
+            }
+
+            document.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => { if (document.getElementById('preview').classList.contains('active')) updatePreview(); }));
+
+            // ==================== PAYMENT CORRIGÉ ====================
+            function checkPendingPayment() {
+                if (localStorage.getItem('josegem_pending') === 'true') {
+                    document.getElementById('waiting-msg').style.display = 'block';
+                    document.getElementById('momo-pay-btn').style.display = 'none';
+                }
+            }
+
+            document.getElementById('momo-pay-btn').addEventListener('click', function() {
+                localStorage.setItem('josegem_pending', 'true');
+                window.location.href = 'mtn://payment?number=2290166921183&amount=500';
+                setTimeout(() => {
+                    document.getElementById('waiting-msg').style.display = 'block';
+                    this.style.display = 'none';
+                }, 500);
+            });
+
+            document.getElementById('confirm-payment-btn').addEventListener('click', function() {
+                const conf = confirm('Confirmez-vous avoir bien effectué le paiement de 500 FCFA dans l\'application MTN MOMO ?');
+                if (conf) {
+                    localStorage.removeItem('josegem_pending');
+                    tempSmsCode = Math.floor(100000 + Math.random() * 900000).toString();
+                    alert('📩 Votre code de vérification : ' + tempSmsCode + '\n\n(Dans un système réel, ce code serait envoyé par SMS à votre numéro)');
+                    document.getElementById('waiting-msg').style.display = 'none';
+                    document.getElementById('code-area').style.display = 'block';
+                }
+            });
+
+            document.getElementById('verify-btn').addEventListener('click', function() {
+                if (document.getElementById('verif-code').value.trim() === tempSmsCode && tempSmsCode !== '') {
+                    isPaid = true;
+                    document.getElementById('code-area').style.display = 'none';
+                    document.getElementById('payment-ok').style.display = 'block';
+                    updateDownloadUI();
+                } else {
+                    document.getElementById('code-error').style.display = 'block';
+                }
+            });
+
+            document.getElementById('go-download').addEventListener('click', () => document.querySelector('.tab-btn[data-tab="preview"]').click());
+            document.getElementById('go-pay-from-dl').addEventListener('click', () => document.querySelector('.tab-btn[data-tab="payment"]').click());
+            document.getElementById('skip-payment').addEventListener('click', () => document.querySelector('.tab-btn[data-tab="preview"]').click());
+
+            function updateDownloadUI() {
+                document.getElementById('download-locked').style.display = isPaid ? 'none' : 'block';
+                document.getElementById('download-unlocked').style.display = isPaid ? 'block' : 'none';
+            }
+
+            // DOWNLOAD
+            document.getElementById('download-cv-btn').addEventListener('click', function() {
+                if (!isPaid) { alert('Paiement requis.'); return; }
+                document.getElementById('generating-modal').classList.add('show');
+                updatePreview();
+                setTimeout(() => {
+                    html2canvas(document.getElementById('cv-preview'), { scale: 2, backgroundColor: '#fff' }).then(c => {
+                        const a = document.createElement('a');
+                        a.href = c.toDataURL('image/png');
+                        a.download = `CV_${document.getElementById('firstName').value||'CV'}_Premium.png`;
+                        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                        document.getElementById('generating-modal').classList.remove('show');
+                        document.getElementById('success-modal').classList.add('show');
+                    }).catch(() => { document.getElementById('generating-modal').classList.remove('show'); });
+                }, 1500);
+            });
+
+            // RESET
+            document.getElementById('reset-cv').addEventListener('click', () => {
+                if (confirm('Réinitialiser ?')) {
+                    document.querySelectorAll('input, textarea').forEach(f => f.value = '');
+                    photoData = ''; isPaid = false; tempSmsCode = '';
+                    document.getElementById('photo-preview').style.display = 'none';
+                    document.querySelector('#photo-upload-zone .placeholder-icon').style.display = 'block';
+                    document.getElementById('cv-photo-img').style.display = 'none';
+                    document.querySelector('#cv-preview .ph-icon').style.display = 'block';
+                    document.getElementById('code-area').style.display = 'none';
+                    document.getElementById('payment-ok').style.display = 'none';
+                    document.getElementById('waiting-msg').style.display = 'none';
+                    document.getElementById('momo-pay-btn').style.display = 'inline-flex';
+                    document.getElementById('verif-code').value = '';
+                    localStorage.removeItem('josegem_pending');
+                    updateDownloadUI();
+                    updatePreview();
+                    document.querySelector('.tab-btn[data-tab="personal-info"]').click();
+                }
+            });
+
+            updatePreview();
+            updateDownloadUI();
+            checkPendingPayment();
+        })();
+    </script>
+</body>
+</html>
